@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111c36">
+  <title>BMTC Route Optimiser</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 16V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10m-14 0h14m-14 0v2m14-2v2M8 7h8v5H8zM8 20v-2m8 2v-2M7 18h10"/></svg>
+      </div>
+      <div><strong>BMTC</strong><span>Route Optimiser</span></div>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Main navigation">
+      <button class="nav-item active" type="button" data-page="dashboard"><span class="nav-icon">▦</span><span>Dashboard</span></button>
+      <button class="nav-item" type="button" data-page="planner"><span class="nav-icon">⌖</span><span>Route Planner</span></button>
+      <button class="nav-item" type="button" data-page="alternatives"><span class="nav-icon">⇆</span><span>Alternative Routes</span></button>
+      <button class="nav-item" type="button" data-page="fare"><span class="nav-icon">₹</span><span>Fare Calculator</span></button>
+      <button class="nav-item" type="button" data-page="compare"><span class="nav-icon">≋</span><span>BFS vs Dijkstra</span></button>
+      <button class="nav-item" type="button" data-page="graph"><span class="nav-icon">⌘</span><span>Graph Visualization</span></button>
+      <button class="nav-item" type="button" data-page="search"><span class="nav-icon">⌕</span><span>Bus Stop Search</span></button>
+    </nav>
+
+    <div class="sidebar-status">
+      <span class="status-dot"></span>
+      <div><strong>System Status</strong><small id="systemStatus">Loading backend</small></div>
+    </div>
+  </aside>
+
+  <main class="main-shell">
+    <header class="topbar">
+      <div>
+        <p class="breadcrumb">CITY BUS NETWORK</p>
+        <h1 id="pageTitle">Dashboard</h1>
+      </div>
+      <div class="topbar-actions">
+        <span id="dataBadge" class="data-badge">Sample data</span>
+        <a href="/docs" target="_blank" rel="noreferrer">API Docs</a>
+      </div>
+    </header>
+
+    <div class="page-container">
+      <section class="page active" id="dashboardPage">
+        <div class="welcome-card">
+          <div>
+            <p class="eyebrow">WELCOME TO THE ROUTE LAB</p>
+            <h2>Plan smarter journeys across Bengaluru</h2>
+            <p>Compare graph algorithms, inspect alternative routes and estimate fares using the project's connected route dataset.</p>
+          </div>
+          <div class="welcome-orb" aria-hidden="true"><span>●</span></div>
+        </div>
+
+        <div class="summary-grid">
+          <article class="summary-card"><div class="summary-icon blue">⌖</div><div><span>Bus Stops</span><strong id="stopCount">—</strong><small>Available locations</small></div></article>
+          <article class="summary-card"><div class="summary-icon violet">↔</div><div><span>Bus Routes</span><strong id="routeCount">—</strong><small>Graph connections</small></div></article>
+          <article class="summary-card"><div class="summary-icon amber">⌂</div><div><span>City</span><strong>Bengaluru</strong><small>Network region</small></div></article>
+          <article class="summary-card"><div class="summary-icon green">✓</div><div><span>Dataset Status</span><strong id="datasetStatus">Loading</strong><small id="datasetSource">Checking source</small></div></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel map-panel">
+            <div class="panel-heading"><div><p class="eyebrow">LIVE MAP</p><h2>Network overview</h2></div><span class="panel-chip">OpenStreetMap</span></div>
+            <div class="map-wrap"><div id="routeMap"></div><div id="mapMessage" class="map-message hidden"></div></div>
+          </article>
+
+          <article class="panel suggested-panel">
+            <div class="panel-heading"><div><p class="eyebrow">SUGGESTED ROUTES</p><h2>Quick routes</h2></div></div>
+            <div id="dashboardRoutes" class="dashboard-routes"><div class="loading-state">Loading suggested routes…</div></div>
+          </article>
+        </div>
+
+        <div class="dashboard-grid lower">
+          <article class="panel comparison-preview">
+            <div class="panel-heading"><div><p class="eyebrow">ALGORITHM INSIGHT</p><h2>BFS vs Dijkstra</h2></div><button class="text-button" type="button" data-goto="compare">View comparison →</button></div>
+            <div class="mini-algorithms">
+              <div><span>BFS</span><strong id="dashBfsDistance">—</strong><small id="dashBfsStops">Fewest stops</small></div>
+              <div><span>Dijkstra</span><strong id="dashDijkstraDistance">—</strong><small id="dashDijkstraStops">Shortest distance</small></div>
+            </div>
+            <canvas id="dashboardChart" aria-label="BFS and Dijkstra comparison chart"></canvas>
+          </article>
+          <article class="panel fare-preview">
+            <div class="panel-heading"><div><p class="eyebrow">FARE ESTIMATE</p><h2>Journey estimate</h2></div></div>
+            <div class="fare-total"><span>Estimated fare</span><strong id="dashFare">—</strong></div>
+            <div id="dashFareBreakdown" class="fare-breakdown"></div>
+            <p class="sample-note">Configurable sample estimate — not an official BMTC fare.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="plannerPage">
+        <article class="panel planner-panel">
+          <div class="panel-heading"><div><p class="eyebrow">ROUTE PLANNER</p><h2>Find a journey</h2></div></div>
+          <div class="planner-fields">
+            <div class="field-wrap"><label for="source">From</label><input id="source" type="search" value="Majestic" autocomplete="off" placeholder="Starting stop"><div class="suggestions" id="sourceSuggestions"></div></div>
+            <button id="swapStops" class="swap-button" type="button" aria-label="Swap stops">⇄</button>
+            <div class="field-wrap"><label for="destination">To</label><input id="destination" type="search" value="Banashankari" autocomplete="off" placeholder="Destination stop"><div class="suggestions" id="destinationSuggestions"></div></div>
+            <button id="findRoutes" class="primary-button" type="button">Find routes <span>→</span></button>
+          </div>
+          <p id="message" class="message" role="status"></p>
+        </article>
+        <div class="planner-grid">
+          <article class="panel map-panel"><div class="panel-heading"><div><p class="eyebrow">ROUTE MAP</p><h2 id="plannerMapTitle">Selected route</h2></div></div><div class="map-wrap tall"><div id="plannerMap"></div></div></article>
+          <article class="panel selected-panel"><p class="eyebrow">SELECTED ROUTE</p><h2 id="selectedRouteTitle">Choose a route</h2><p id="selectedRoutePath" class="selected-path">Your route will appear here.</p><div class="summary-metrics"><div><strong id="selectedDistance">—</strong><span>Distance</span></div><div><strong id="selectedStopCount">—</strong><span>Stops</span></div><div><strong id="selectedFare">—</strong><span>Fare</span></div></div><p class="sample-note">Sample graph and fare only.</p></article>
+        </div>
+      </section>
+
+      <section class="page" id="alternativesPage">
+        <div class="panel-heading page-heading"><div><p class="eyebrow">YEN'S K-SHORTEST PATHS</p><h2>Alternative routes</h2></div><span class="small-muted">Distinct loop-free routes</span></div>
+        <div id="routeCards" class="route-cards"><div class="loading-state">Loading routes…</div></div>
+      </section>
+
+      <section class="page" id="farePage">
+        <div class="fare-page-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">FARE CALCULATOR</p><h2>Estimate a journey fare</h2></div></div>
+            <div class="fare-form">
+              <div class="field-wrap"><label for="fareSource">From</label><input id="fareSource" type="search" value="Majestic" autocomplete="off"><div class="suggestions" id="fareSourceSuggestions"></div></div>
+              <div class="field-wrap"><label for="fareDestination">To</label><input id="fareDestination" type="search" value="Banashankari" autocomplete="off"><div class="suggestions" id="fareDestinationSuggestions"></div></div>
+              <button id="calculateFare" class="primary-button" type="button">Calculate fare</button>
+            </div>
+            <p id="fareMessage" class="message"></p>
+          </article>
+          <article class="panel fare-detail">
+            <p class="eyebrow">FARE BREAKDOWN</p><div class="fare-total"><span>Estimated fare</span><strong id="fareTotal">—</strong></div><div id="fareBreakdown" class="fare-breakdown"></div><p class="sample-note">All values are sample estimates, not official BMTC fares.</p>
+          </article>
+        </div>
+        <div id="fareOptions" class="fare-options"></div>
+      </section>
+
+      <section class="page" id="comparePage">
+        <div class="panel-heading page-heading"><div><p class="eyebrow">ALGORITHM COMPARISON</p><h2>BFS vs Dijkstra</h2></div><span class="small-muted">Two priorities, two shortest-path strategies</span></div>
+        <div class="comparison-grid">
+          <article class="panel table-wrap"><table><thead><tr><th>Measure</th><th>BFS · Fewest stops</th><th>Dijkstra · Shortest distance</th></tr></thead><tbody>
+            <tr><th>Connections</th><td id="bfsStops">—</td><td id="dijkstraStops">—</td></tr>
+            <tr><th>Total distance</th><td id="bfsDistance">—</td><td id="dijkstraDistance">—</td></tr>
+            <tr><th>Execution time</th><td id="bfsTime">—</td><td id="dijkstraTime">—</td></tr>
+            <tr><th>Visited nodes</th><td id="bfsVisited">—</td><td id="dijkstraVisited">—</td></tr>
+          </tbody></table><p id="comparisonExplanation" class="explanation">Loading comparison…</p></article>
+          <article class="panel chart-panel"><h3>Distance and connections</h3><canvas id="comparisonChart"></canvas></article>
+        </div>
+      </section>
+
+      <section class="page" id="graphPage">
+        <div class="panel graph-panel">
+          <div class="graph-toolbar"><label for="algorithmSelect">Algorithm<select id="algorithmSelect"><option value="bfs">BFS · Fewest stops</option><option value="dijkstra">Dijkstra · Shortest distance</option></select></label><div class="animation-controls"><button id="playAnimation" class="primary-button compact" type="button">▶ Play</button><button id="pauseAnimation" class="secondary-button compact" type="button" disabled>Ⅱ Pause</button><button id="nextStep" class="secondary-button compact" type="button">Next Step</button><button id="resetAnimation" class="secondary-button compact" type="button">Reset</button></div></div>
+          <div class="graph-content"><div id="networkGraph"></div><aside class="trace-panel"><div class="trace-count"><span>Step</span><strong id="stepCount">0 / 0</strong></div><p id="traceStatus">Find a route to load traversal animation.</p><h3>Visited nodes</h3><p id="visitedNodes" class="trace-nodes">—</p><h3>Distance updates</h3><div id="distanceUpdates" class="updates-list">—</div></aside></div>
+        </div>
+      </section>
+
+      <section class="page" id="searchPage">
+        <article class="panel search-panel">
+          <div class="panel-heading"><div><p class="eyebrow">BUS STOP SEARCH</p><h2>Search the network</h2></div></div>
+          <div class="search-box"><span>⌕</span><input id="stopSearch" type="search" placeholder="Search by stop name…" autocomplete="off"></div>
+          <p id="searchStatus" class="message"></p>
+          <div id="stopResults" class="stop-results"><div class="loading-state">Loading bus stops…</div></div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/cytoscape@3.32.0/dist/cytoscape.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  <script src="{{ url_for('static', path='/script.js') }}"></script>
+</body>
+</html>

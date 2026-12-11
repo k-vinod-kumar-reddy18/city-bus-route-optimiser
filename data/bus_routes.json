@@ -1,0 +1,25 @@
+{
+  "metadata": {
+    "dataset": "Original illustrative sample connections",
+    "status": "sample_not_verified_bmtc_routes",
+    "description": "Distances and undirected connections are retained from the original demonstration project. They are not verified BMTC service links, road distances, or bus route alignments.",
+    "source": "Existing project demonstration data",
+    "distance_unit": "km"
+  },
+  "routes": [
+    {"from": "majestic", "to": "city-market", "distance_km": 2.0, "route_number": null},
+    {"from": "majestic", "to": "cubbon-park", "distance_km": 3.0, "route_number": null},
+    {"from": "majestic", "to": "shivajinagar", "distance_km": 2.5, "route_number": null},
+    {"from": "city-market", "to": "kr-market", "distance_km": 1.0, "route_number": null},
+    {"from": "city-market", "to": "lalbagh", "distance_km": 3.0, "route_number": null},
+    {"from": "kr-market", "to": "lalbagh", "distance_km": 2.0, "route_number": null},
+    {"from": "lalbagh", "to": "jayanagar", "distance_km": 4.0, "route_number": null},
+    {"from": "jayanagar", "to": "banashankari", "distance_km": 3.0, "route_number": null},
+    {"from": "cubbon-park", "to": "mg-road", "distance_km": 1.5, "route_number": null},
+    {"from": "mg-road", "to": "indiranagar", "distance_km": 5.0, "route_number": null},
+    {"from": "shivajinagar", "to": "mg-road", "distance_km": 2.0, "route_number": null},
+    {"from": "cubbon-park", "to": "shivajinagar", "distance_km": 2.0, "route_number": null},
+    {"from": "kr-market", "to": "banashankari", "distance_km": 6.0, "route_number": null},
+    {"from": "lalbagh", "to": "mg-road", "distance_km": 4.5, "route_number": null}
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "metadata": {
+    "dataset": "Illustrative City Bus Route Optimiser stop anchors",
+    "status": "not_official_bmtc_data",
+    "description": "Place names and coordinates are sourced from the cited OpenStreetMap features. Some broad sample locations use a nearby representative feature; they are not a verified list of BMTC stops.",
+    "source": "OpenStreetMap contributors via Nominatim",
+    "source_url": "https://www.openstreetmap.org/copyright",
+    "license": "ODbL 1.0",
+    "accessed": "2026-12-11"
+  },
+  "stops": [
+    {
+      "id": "majestic",
+      "name": "Majestic",
+      "latitude": 12.9781847,
+      "longitude": 77.5721851,
+      "osm": {
+        "type": "way",
+        "id": 239832511,
+        "feature_name": "Kempegowda Bus Station",
+        "feature_type": "amenity=bus_station",
+        "url": "https://www.openstreetmap.org/way/239832511",
+        "location_note": "Bus station feature; sample display name."
+      }
+    },
+    {
+      "id": "city-market",
+      "name": "City Market",
+      "latitude": 12.965707,
+      "longitude": 77.5762654,
+      "osm": {
+        "type": "way",
+        "id": 23494413,
+        "feature_name": "City Market",
+        "feature_type": "amenity=marketplace",
+        "url": "https://www.openstreetmap.org/way/23494413",
+        "location_note": "Market area anchor, not a verified BMTC stop."
+      }
+    },
+    {
+      "id": "lalbagh",
+      "name": "Lalbagh",
+      "latitude": 12.9461961,
+      "longitude": 77.5881666,
+      "osm": {
+        "type": "node",
+        "id": 1442068021,
+        "feature_name": "Lalbagh Siddapura (Lalbagh East Gate)",
+        "feature_type": "highway=bus_stop",
+        "url": "https://www.openstreetmap.org/node/1442068021",
+        "location_note": "Representative OSM bus stop at Lalbagh East Gate."
+      }
+    },
+    {
+      "id": "jayanagar",
+      "name": "Jayanagar",
+      "latitude": 12.9225341,
+      "longitude": 77.5837833,
+      "osm": {
+        "type": "node",
+        "id": 11342900894,
+        "feature_name": "Jayanagar 38th Cross",
+        "feature_type": "highway=bus_stop",
+        "url": "https://www.openstreetmap.org/node/11342900894",
+        "location_note": "Representative OSM bus stop in Jayanagar."
+      }
+    },
+    {
+      "id": "banashankari",
+      "name": "Banashankari",
+      "latitude": 12.9166305,
+      "longitude": 77.5730685,
+      "osm": {
+        "type": "node",
+        "id": 1070314214,
+        "feature_name": "Banashankari Bus Station (Towards Kadirenahalli)",
+        "feature_type": "highway=bus_stop",
+        "url": "https://www.openstreetmap.org/node/1070314214",
+        "location_note": "Representative OSM bus stop at Banashankari Bus Station."
+      }
+    },
+    {
+      "id": "kr-market",
+      "name": "KR Market",
+      "latitude": 12.961253,
+      "longitude": 77.5749819,
+      "osm": {
+        "type": "node",
+        "id": 2007574677,
+        "feature_name": "KR Market",
+        "feature_type": "highway=bus_stop",
+        "url": "https://www.openstreetmap.org/node/2007574677",
+        "location_note": "Representative OSM bus stop at KR Market."
+      }
+    },
+    {
+      "id": "cubbon-park",
+      "name": "Cubbon Park",
+      "latitude": 12.968473,
+      "longitude": 77.5895771,
+      "osm": {
+        "type": "node",
+        "id": 9910066833,
+        "feature_name": "Corporation Circle (Cubbon Park)",
+        "feature_type": "highway=bus_stop",
+        "url": "https://www.openstreetmap.org/node/9910066833",
+        "location_note": "Representative OSM bus stop near Cubbon Park."
+      }
+    },
+    {
+      "id": "shivajinagar",
+      "name": "Shivajinagar",
+      "latitude": 12.9834081,
+      "longitude": 77.6031044,
+      "osm": {
+        "type": "node",
+        "id": 596446558,
+        "feature_name": "Shivajinagar Bus Station",
+        "feature_type": "highway=bus_stop",
+        "url": "https://www.openstreetmap.org/node/596446558",
+        "location_note": "Bus station stop node mapped in OpenStreetMap."
+      }
+    },
+    {
+      "id": "indiranagar",
+      "name": "Indiranagar",
+      "latitude": 12.9740536,
+      "longitude": 77.6411934,
+      "osm": {
+        "type": "node",
+        "id": 1185757004,
+        "feature_name": "Indiranagar 6th Main",
+        "feature_type": "highway=bus_stop",
+        "url": "https://www.openstreetmap.org/node/1185757004",
+        "location_note": "Representative OSM bus stop in Indiranagar."
+      }
+    },
+    {
+      "id": "mg-road",
+      "name": "MG Road",
+      "latitude": 12.9741854,
+      "longitude": 77.6124135,
+      "osm": {
+        "type": "node",
+        "id": 3730961538,
+        "feature_name": "MG Road",
+        "feature_type": "highway=bus_stop",
+        "url": "https://www.openstreetmap.org/node/3730961538",
+        "location_note": "OpenStreetMap bus stop at MG Road."
+      }
+    }
+  ]
+}
